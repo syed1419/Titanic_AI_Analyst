@@ -1,31 +1,16 @@
 {
-  "name": "titanic_ai_analyst",
+  "name": "titanic-ai-analyst",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "npm run build --workspace=frontend"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/syed1419/Titanic_AI_Analyst.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/syed1419/Titanic_AI_Analyst/issues"
-  },
-  "homepage": "https://github.com/syed1419/Titanic_AI_Analyst#readme",
-  "dependencies": {
-    "@duckdb/node-api": "^2.0.1-r.1",
-    "cors": "^2.8.6",
-    "csv-parse": "^7.0.3",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "lucide-react": "^1.86.0",
-    "openai": "^7.68.0",
-    "pgsql-ast-parser": "^12.0.2"
+  "allowScripts": {
+    "esbuild": true
   }
 }

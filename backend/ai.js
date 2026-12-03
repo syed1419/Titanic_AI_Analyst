@@ -2,13 +2,18 @@
 import "dotenv/config";
 import OpenAI from "openai";
 
+const headers = {
+  "X-Title": "Titanic AI Data Analyst"
+};
+
+if (process.env.APP_URL) {
+  headers["HTTP-Referer"] = process.env.APP_URL;
+}
+
 const client = new OpenAI({
   apiKey: process.env.OPENROUTER_API_KEY,
   baseURL: "https://openrouter.ai/api/v1",
-  defaultHeaders: {
-    "HTTP-Referer": "http://localhost:5173",
-    "X-Title": "Titanic AI Data Analyst"
-  }
+  defaultHeaders: headers
 });
 
 const MODEL = "openrouter/free";
